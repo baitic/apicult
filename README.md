@@ -44,11 +44,11 @@ En el `package.json` de la aplicación:
 
 ```jsonc
 "dependencies": {
-  "apicult": "git+https://github.com/baitic/apicult.git#v1.0.0"
+  "apicult": "git+https://github.com/baitic/apicult.git#v1.0.1"
 }
 ```
 
-Con SSH: `"git+ssh://git@github.com/baitic/apicult.git#v1.0.0"`. Después:
+Con SSH: `"git+ssh://git@github.com/baitic/apicult.git#v1.0.1"`. Después:
 
 ```bash
 yarn install
@@ -341,6 +341,12 @@ Si un cambio de comportamiento es intencionado, regenera la referencia con `node
 Para publicar una versión: sube `version` en `package.json`, haz commit, crea el tag `vX.Y.Z` y súbelo (`git push origin <rama> vX.Y.Z`).
 
 ## Versiones
+
+### 1.0.1
+
+Sin cambios de código ni de comportamiento. Actualiza en el `yarn.lock` dependencias indirectas con correcciones de seguridad, dentro de los rangos que ya se permitían: `minimatch`, `brace-expansion`, `luxon` (de `cron`), `semver`, `lodash`, `sha.js`, `@babel/runtime` y `@protobufjs/utf8`.
+
+El `yarn.lock` de Apicult no se aplica en la aplicación que lo instala: allí manda el `yarn.lock` de la aplicación. Si en él siguen las versiones antiguas, borra sus entradas de ese `yarn.lock` y ejecuta `yarn install`.
 
 ### 1.0.0
 
