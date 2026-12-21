@@ -22,6 +22,7 @@ import {
 } from "lodash";
 import { makeSchema, nullabilityGuardPlugin } from "nexus";
 import { resolve } from "path";
+import qs from "qs";
 import swaggerUi from "swagger-ui-express";
 
 import apolloLogPlugin from "@/lib/apollo/apolloLogPlugin";
@@ -29,8 +30,9 @@ import downloadPrismaMirrorFile from "@/lib/prisma/downloadPrismaMirrorFile";
 import { stringify } from "@/lib/utils/object";
 import { enhanceContext, enhanceReq } from "@/lib/utils/reqUtils";
 import { ApolloServer } from "@apollo/server";
-// Apollo Server 5 no longer ships the Express integration
-import { expressMiddleware } from "@as-integrations/express4";
+// Apollo Server 5 no longer ships the Express integration.
+// 1.x of the Express 5 integration supports Apollo Server 4 and 5
+import { expressMiddleware } from "@as-integrations/express5";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 import { ApolloServerPluginLandingPageProductionDefault } from "@apollo/server/plugin/landingPage/default";
 
@@ -97,6 +99,15 @@ export class Server {
     this.apicult = params.apicult;
     this.port = this.apicult.port;
     this.app = express();
+
+    /**
+     * Express 5 parses query strings with the "simple" parser by default
+     * (no `a[]=`, `a[0]=` or `a[b]=`) and its "extended" parser turns arrays
+     * of more than 20 items into objects. Keep the exact Express 4.22 behaviour
+     */
+    this.app.set("query parser", (str: string) =>
+      qs.parse(str, { allowPrototypes: true, arrayLimit: 1000 })
+    );
     this.prismaMirrorApp = express();
     this.isPrismaMirrorStarted = false;
 
@@ -259,7 +270,8 @@ export class Server {
   async startGraphQlServer() {
     // Apply file upload middleware for GraphQL
     // TODO Config for maxFileSize and maxFiles
-    this.app.use(graphqlUploadExpress());
+    // graphql-upload 13 types are written for Express 4, but it works with Express 5
+    this.app.use(graphqlUploadExpress() as any);
 
     this.app.use((err, req, res, next) => {
       log.error(err?.stack);
@@ -390,6 +402,14 @@ export class Server {
     this.app.use(json());
     this.app.use(raw());
 
+    // Express 5 leaves `req.body` undefined when there is no body (Express 4: {})
+    this.app.use((req: any, res, next) => {
+      if (req.body === undefined) {
+        req.body = {};
+      }
+      next();
+    });
+
     // REST Controllers
     each(this.apicult.restEndpoints, (endpoint) => {
       endpoint.registerMiddleware(this.apicult);
@@ -403,11 +423,12 @@ export class Server {
       const openApiSchema = this.generateOpenApiSchema();
       this.app.use(
         "/swagger",
-        swaggerUi.serve,
+        // swagger-ui-express 4 types are written for Express 4, but it works with Express 5
+        swaggerUi.serve as any,
         swaggerUi.setup(openApiSchema, {
           customCss:
             ".topbar img { content: url('/public/apicult_color_mini_logo.png'); }",
-        })
+        }) as any
       );
 
       // Landing
@@ -510,7 +531,8 @@ export class Server {
       next(err);
     });
 
-    this.prismaMirrorApp.get("*", async (req, res) => {
+    // Express 5 (path-to-regexp 8) needs a named wildcard: `*` throws
+    this.prismaMirrorApp.get("/*path", async (req, res) => {
       const safeSubPath = req.url[0] === "/" ? req.url.slice(1) : req.url;
       log.trace(`Received Prisma Engines mirror request to ${req.url}`);
 
