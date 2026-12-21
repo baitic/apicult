@@ -14,6 +14,7 @@
  * - loaded.json      Entidades cargadas (modelos, controladores, políticas...)
  * - api.d.ts.txt     Declaraciones de tipos públicas de `dist`
  * - http-*.json      Respuestas HTTP reales en desarrollo y producción (ver http.js)
+ * - mirror.json      Espejo local de motores de Prisma (arranque y ruta comodín)
  *
  * Uso (desde la raíz del repo, después de `yarn build`):
  *   node test/contract/run.js            Compara con test/contract/baseline
@@ -202,6 +203,33 @@ async function child(workDir, outDir, mode = "contract") {
   outputs["openapi.json"] = stableStringify(
     server.generateOpenApiSchema()
   ).replace(/"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z"/g, '"<fecha>"');
+
+  /**
+   * Espejo local de motores de Prisma: debe arrancar y atender cualquier
+   * ruta (ruta comodín). Se pide una ruta con `../` para que Apicult la
+   * rechace sin salir a internet: la respuesta esperada es 502
+   */
+  apicult.prismaEnginesMirror = undefined;
+  apicult.prismaEnginesMirrorPort = 0;
+  let mirror;
+  try {
+    await apicult.startPrismaMirrorServer();
+    const { port } = apicult.server.prismaMirrorServer.address();
+    const status = await new Promise((resolve, reject) => {
+      require("http")
+        .get({ host: "127.0.0.1", port, path: "/../../fuera-de-la-cache" }, (res) => {
+          res.resume();
+          resolve(res.statusCode);
+        })
+        .on("error", reject);
+    });
+    mirror = { arranca: true, rutaFueraDeLaCache: status };
+  } catch (e) {
+    mirror = { arranca: false, error: String((e && e.message) || e).split("\n")[0] };
+  } finally {
+    await apicult.stopPrismaMirrorServer().catch(() => {});
+  }
+  outputs["mirror.json"] = stableStringify(mirror);
 
   const names = (list) =>
     (list || []).map((item) => item.name || item.nexusTypeName).sort();
