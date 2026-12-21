@@ -342,6 +342,13 @@ Para publicar una versión: sube `version` en `package.json`, haz commit, crea e
 
 ## Versiones
 
+### 0.29.5
+
+- Express 4.22.3 (desde 4.18.2): correcciones de seguridad de `qs`, `body-parser`, `path-to-regexp`, `send`, `serve-static` y `cookie`. Cambios que pueden notarse en los endpoints REST:
+  - Los cuerpos `urlencoded` con más de 32 niveles de anidamiento responden 400.
+  - Con dos parámetros en un mismo tramo de URL separados por un carácter (`/{from}-{to}`), si el valor contiene ese carácter, ahora el primer parámetro se queda con la parte más larga: `2020-01-2021-02` da `from=2020-01-2021` y `to=02` (antes `2020` y `01-2021-02`).
+  - Los arrays con índices en la query (`items[0]=...`) se admiten hasta 1000 elementos (antes, a partir de 20 se convertían en objeto).
+
 ### 0.29.4
 
 - Apollo Server 5 (Apollo Server 4 está sin soporte desde el 26 de enero de 2026). `expressMiddleware` desde `@as-integrations/express4`.

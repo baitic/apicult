@@ -95,187 +95,13 @@
     "status": 200
   },
   "express: cuerpo urlencoded con 40 niveles": {
-    "body": {
-      "received": {
-        "args": {
-          "a": {
-            "b": {
-              "b": {
-                "b": {
-                  "b": {
-                    "b": {
-                      "b": {
-                        "b": {
-                          "b": {
-                            "b": {
-                              "b": {
-                                "b": {
-                                  "b": {
-                                    "b": {
-                                      "b": {
-                                        "b": {
-                                          "b": {
-                                            "b": {
-                                              "b": {
-                                                "b": {
-                                                  "b": {
-                                                    "b": {
-                                                      "b": {
-                                                        "b": {
-                                                          "b": {
-                                                            "b": {
-                                                              "b": {
-                                                                "b": {
-                                                                  "b": {
-                                                                    "b": {
-                                                                      "b": {
-                                                                        "b": {
-                                                                          "b": {
-                                                                            "b": {
-                                                                              "b": {
-                                                                                "b": {
-                                                                                  "b": {
-                                                                                    "b": {
-                                                                                      "b": {
-                                                                                        "b": {
-                                                                                          "b": "1"
-                                                                                        }
-                                                                                      }
-                                                                                    }
-                                                                                  }
-                                                                                }
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "name": "x"
-        },
-        "body": {
-          "a": {
-            "b": {
-              "b": {
-                "b": {
-                  "b": {
-                    "b": {
-                      "b": {
-                        "b": {
-                          "b": {
-                            "b": {
-                              "b": {
-                                "b": {
-                                  "b": {
-                                    "b": {
-                                      "b": {
-                                        "b": {
-                                          "b": {
-                                            "b": {
-                                              "b": {
-                                                "b": {
-                                                  "b": {
-                                                    "b": {
-                                                      "b": {
-                                                        "b": {
-                                                          "b": {
-                                                            "b": {
-                                                              "b": {
-                                                                "b": {
-                                                                  "b": {
-                                                                    "b": {
-                                                                      "b": {
-                                                                        "b": {
-                                                                          "b": {
-                                                                            "b": {
-                                                                              "b": {
-                                                                                "b": {
-                                                                                  "b": {
-                                                                                    "b": {
-                                                                                      "b": {
-                                                                                        "b": {
-                                                                                          "b": "1"
-                                                                                        }
-                                                                                      }
-                                                                                    }
-                                                                                  }
-                                                                                }
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "params": {
-          "name": "x"
-        },
-        "query": {}
-      }
-    },
+    "body": "<texto de más de 300 caracteres>",
     "headers": {
       "access-control-allow-credentials": "true",
       "access-control-allow-origin": "*",
-      "content-type": "application/json; charset=utf-8"
+      "content-type": "text/html; charset=utf-8"
     },
-    "status": 200
+    "status": 400
   },
   "express: parámetro codificado": {
     "body": {
@@ -301,13 +127,13 @@
     "body": {
       "received": {
         "args": {
-          "from": "2020",
-          "to": "01-2021-02"
+          "from": "2020-01-2021",
+          "to": "02"
         },
         "body": {},
         "params": {
-          "from": "2020",
-          "to": "01-2021-02"
+          "from": "2020-01-2021",
+          "to": "02"
         },
         "query": {}
       }
@@ -493,16 +319,78 @@
   },
   "express: query con 25 elementos con índice": {
     "body": {
-      "errors": [
-        "`items` has an invalid string[] value: [object Object]"
-      ]
+      "received": {
+        "args": {
+          "items": [
+            "v0",
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v11",
+            "v12",
+            "v13",
+            "v14",
+            "v15",
+            "v16",
+            "v17",
+            "v18",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24"
+          ],
+          "name": "x"
+        },
+        "body": {},
+        "params": {
+          "name": "x"
+        },
+        "query": {
+          "items": [
+            "v0",
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v11",
+            "v12",
+            "v13",
+            "v14",
+            "v15",
+            "v16",
+            "v17",
+            "v18",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24"
+          ]
+        }
+      }
     },
     "headers": {
       "access-control-allow-credentials": "true",
       "access-control-allow-origin": "*",
       "content-type": "application/json; charset=utf-8"
     },
-    "status": 400
+    "status": 200
   },
   "express: query con objeto anidado": {
     "body": {
