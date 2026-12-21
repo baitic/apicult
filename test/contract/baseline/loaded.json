@@ -20,6 +20,9 @@
     "isAuthenticated"
   ],
   "restEndpoints": [
+    "Echo",
+    "EchoFile",
+    "EchoRange",
     "Greeting",
     "downloadFileDemo",
     "project",

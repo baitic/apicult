@@ -22,6 +22,521 @@
     },
     "status": 204
   },
+  "express: cuerpo JSON": {
+    "body": {
+      "received": {
+        "args": {
+          "extra": {
+            "anidado": true
+          },
+          "items": [
+            "a",
+            "b"
+          ],
+          "name": "x"
+        },
+        "body": {
+          "extra": {
+            "anidado": true
+          },
+          "items": [
+            "a",
+            "b"
+          ]
+        },
+        "params": {
+          "name": "x"
+        },
+        "query": {}
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
+  "express: cuerpo urlencoded": {
+    "body": {
+      "received": {
+        "args": {
+          "items": [
+            "a",
+            "b"
+          ],
+          "name": "x",
+          "obj": {
+            "a": "1"
+          },
+          "texto": "hola mundo"
+        },
+        "body": {
+          "items": [
+            "a",
+            "b"
+          ],
+          "obj": {
+            "a": "1"
+          },
+          "texto": "hola mundo"
+        },
+        "params": {
+          "name": "x"
+        },
+        "query": {}
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
+  "express: cuerpo urlencoded con 40 niveles": {
+    "body": {
+      "received": {
+        "args": {
+          "a": {
+            "b": {
+              "b": {
+                "b": {
+                  "b": {
+                    "b": {
+                      "b": {
+                        "b": {
+                          "b": {
+                            "b": {
+                              "b": {
+                                "b": {
+                                  "b": {
+                                    "b": {
+                                      "b": {
+                                        "b": {
+                                          "b": {
+                                            "b": {
+                                              "b": {
+                                                "b": {
+                                                  "b": {
+                                                    "b": {
+                                                      "b": {
+                                                        "b": {
+                                                          "b": {
+                                                            "b": {
+                                                              "b": {
+                                                                "b": {
+                                                                  "b": {
+                                                                    "b": {
+                                                                      "b": {
+                                                                        "b": {
+                                                                          "b": {
+                                                                            "b": {
+                                                                              "b": {
+                                                                                "b": {
+                                                                                  "b": {
+                                                                                    "b": {
+                                                                                      "b": {
+                                                                                        "b": {
+                                                                                          "b": "1"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "name": "x"
+        },
+        "body": {
+          "a": {
+            "b": {
+              "b": {
+                "b": {
+                  "b": {
+                    "b": {
+                      "b": {
+                        "b": {
+                          "b": {
+                            "b": {
+                              "b": {
+                                "b": {
+                                  "b": {
+                                    "b": {
+                                      "b": {
+                                        "b": {
+                                          "b": {
+                                            "b": {
+                                              "b": {
+                                                "b": {
+                                                  "b": {
+                                                    "b": {
+                                                      "b": {
+                                                        "b": {
+                                                          "b": {
+                                                            "b": {
+                                                              "b": {
+                                                                "b": {
+                                                                  "b": {
+                                                                    "b": {
+                                                                      "b": {
+                                                                        "b": {
+                                                                          "b": {
+                                                                            "b": {
+                                                                              "b": {
+                                                                                "b": {
+                                                                                  "b": {
+                                                                                    "b": {
+                                                                                      "b": {
+                                                                                        "b": {
+                                                                                          "b": "1"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "params": {
+          "name": "x"
+        },
+        "query": {}
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
+  "express: parámetro codificado": {
+    "body": {
+      "received": {
+        "args": {
+          "name": "a/b c"
+        },
+        "body": {},
+        "params": {
+          "name": "a/b c"
+        },
+        "query": {}
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
+  "express: parámetros con guiones (from-to)": {
+    "body": {
+      "received": {
+        "args": {
+          "from": "2020",
+          "to": "01-2021-02"
+        },
+        "body": {},
+        "params": {
+          "from": "2020",
+          "to": "01-2021-02"
+        },
+        "query": {}
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
+  "express: parámetros con puntos (name.ext)": {
+    "body": {
+      "received": {
+        "args": {
+          "ext": "pdf",
+          "name": "informe.final"
+        },
+        "body": {},
+        "params": {
+          "ext": "pdf",
+          "name": "informe.final"
+        },
+        "query": {}
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
+  "express: query con 25 claves repetidas": {
+    "body": {
+      "received": {
+        "args": {
+          "items": [
+            "v0",
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v11",
+            "v12",
+            "v13",
+            "v14",
+            "v15",
+            "v16",
+            "v17",
+            "v18",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24"
+          ],
+          "name": "x"
+        },
+        "body": {},
+        "params": {
+          "name": "x"
+        },
+        "query": {
+          "items": [
+            "v0",
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v11",
+            "v12",
+            "v13",
+            "v14",
+            "v15",
+            "v16",
+            "v17",
+            "v18",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24"
+          ]
+        }
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
+  "express: query con 25 elementos con []": {
+    "body": {
+      "received": {
+        "args": {
+          "items": [
+            "v0",
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v11",
+            "v12",
+            "v13",
+            "v14",
+            "v15",
+            "v16",
+            "v17",
+            "v18",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24"
+          ],
+          "name": "x"
+        },
+        "body": {},
+        "params": {
+          "name": "x"
+        },
+        "query": {
+          "items": [
+            "v0",
+            "v1",
+            "v2",
+            "v3",
+            "v4",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v11",
+            "v12",
+            "v13",
+            "v14",
+            "v15",
+            "v16",
+            "v17",
+            "v18",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24"
+          ]
+        }
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
+  "express: query con 25 elementos con índice": {
+    "body": {
+      "errors": [
+        "`items` has an invalid string[] value: [object Object]"
+      ]
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 400
+  },
+  "express: query con objeto anidado": {
+    "body": {
+      "received": {
+        "args": {
+          "filtro": {
+            "campo": {
+              "valor": "1"
+            },
+            "orden": "asc"
+          },
+          "name": "x"
+        },
+        "body": {},
+        "params": {
+          "name": "x"
+        },
+        "query": {
+          "filtro": {
+            "campo": {
+              "valor": "1"
+            },
+            "orden": "asc"
+          }
+        }
+      }
+    },
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "status": 200
+  },
   "graphql: GET con apollo-require-preflight": {
     "body": {
       "data": {

@@ -11,6 +11,30 @@
   },
   {
     "methods": [
+      "get"
+    ],
+    "name": "EchoFile",
+    "policies": true,
+    "url": "/echo-file/:name.:ext"
+  },
+  {
+    "methods": [
+      "get"
+    ],
+    "name": "EchoRange",
+    "policies": true,
+    "url": "/echo-range/:from-:to"
+  },
+  {
+    "methods": [
+      "post"
+    ],
+    "name": "Echo",
+    "policies": true,
+    "url": "/echo/:name"
+  },
+  {
+    "methods": [
       "post"
     ],
     "name": "Greeting",

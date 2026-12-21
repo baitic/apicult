@@ -345,6 +345,318 @@
         ]
       }
     },
+    "/echo-file/{name}.{ext}": {
+      "get": {
+        "description": "REST GET EchoFile controller",
+        "operationId": "EchoFile",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "name": {
+                "description": "name",
+                "example": "Apicult",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "explode": true,
+            "in": "path",
+            "name": "ext",
+            "required": true,
+            "schema": {
+              "ext": {
+                "description": "ext",
+                "example": "Apicult",
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "required": true,
+                "schema": {
+                  "properties": {
+                    "received": {
+                      "description": "received",
+                      "example": {
+                        "hi": "there"
+                      },
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": 200
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Server Error"
+          }
+        },
+        "security": [
+          {
+            "policies": true
+          }
+        ],
+        "summary": "REST GET EchoFile controller",
+        "tags": [
+          "Custom endpoints"
+        ]
+      }
+    },
+    "/echo-range/{from}-{to}": {
+      "get": {
+        "description": "REST GET EchoRange controller",
+        "operationId": "EchoRange",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "from": {
+                "description": "from",
+                "example": "Apicult",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "explode": true,
+            "in": "path",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "to": {
+                "description": "to",
+                "example": "Apicult",
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "required": true,
+                "schema": {
+                  "properties": {
+                    "received": {
+                      "description": "received",
+                      "example": {
+                        "hi": "there"
+                      },
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": 200
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Server Error"
+          }
+        },
+        "security": [
+          {
+            "policies": true
+          }
+        ],
+        "summary": "REST GET EchoRange controller",
+        "tags": [
+          "Custom endpoints"
+        ]
+      }
+    },
+    "/echo/{name}": {
+      "post": {
+        "description": "REST POST Echo controller",
+        "operationId": "Echo",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "name": {
+                "description": "name",
+                "example": "Apicult",
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "requestBody": [
+          {
+            "explode": true,
+            "name": "items",
+            "required": false,
+            "schema": {
+              "items": {
+                "items": {
+                  "description": "items",
+                  "example": "Apicult",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            }
+          },
+          {
+            "explode": true,
+            "name": "texto",
+            "required": false,
+            "schema": {
+              "texto": {
+                "description": "texto",
+                "example": "Apicult",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "explode": true,
+            "name": "obj",
+            "required": false,
+            "schema": {
+              "obj": {
+                "description": "obj",
+                "example": {
+                  "hi": "there"
+                },
+                "type": "string"
+              }
+            }
+          },
+          {
+            "explode": true,
+            "name": "a",
+            "required": false,
+            "schema": {
+              "a": {
+                "description": "a",
+                "example": {
+                  "hi": "there"
+                },
+                "type": "string"
+              }
+            }
+          },
+          {
+            "explode": true,
+            "name": "extra",
+            "required": false,
+            "schema": {
+              "extra": {
+                "description": "extra",
+                "example": {
+                  "hi": "there"
+                },
+                "type": "string"
+              }
+            }
+          },
+          {
+            "explode": true,
+            "name": "filtro",
+            "required": false,
+            "schema": {
+              "filtro": {
+                "description": "filtro",
+                "example": {
+                  "hi": "there"
+                },
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "required": true,
+                "schema": {
+                  "properties": {
+                    "received": {
+                      "description": "received",
+                      "example": {
+                        "hi": "there"
+                      },
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": 200
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Server Error"
+          }
+        },
+        "security": [
+          {
+            "policies": true
+          }
+        ],
+        "summary": "REST POST Echo controller",
+        "tags": [
+          "Custom endpoints"
+        ]
+      }
+    },
     "/greeting/{name}": {
       "post": {
         "description": "Saluda",

@@ -230,6 +230,46 @@ async function runHttpChecks({ apicult, apicultModule, paths }) {
       headers: { authorization: `Bearer ${token}` },
     },
     "rest: ruta inexistente": { method: "GET", path: "/no-existe" },
+
+    // Parseo de Express (qs, body-parser, path-to-regexp)
+    "express: query con 25 claves repetidas": {
+      path: `/echo/x?${Array.from({ length: 25 }, (_, i) => `items=v${i}`).join("&")}`,
+      headers: json,
+      body: {},
+    },
+    "express: query con 25 elementos con []": {
+      path: `/echo/x?${Array.from({ length: 25 }, (_, i) => `items[]=v${i}`).join("&")}`,
+      headers: json,
+      body: {},
+    },
+    "express: query con 25 elementos con índice": {
+      path: `/echo/x?${Array.from({ length: 25 }, (_, i) => `items[${i}]=v${i}`).join("&")}`,
+      headers: json,
+      body: {},
+    },
+    "express: query con objeto anidado": {
+      path: "/echo/x?filtro[campo][valor]=1&filtro[orden]=asc",
+      headers: json,
+      body: {},
+    },
+    "express: cuerpo urlencoded": {
+      path: "/echo/x",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: "items=a&items=b&texto=hola%20mundo&obj[a]=1",
+    },
+    "express: cuerpo urlencoded con 40 niveles": {
+      path: "/echo/x",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: `a${"[b]".repeat(40)}=1`,
+    },
+    "express: cuerpo JSON": {
+      path: "/echo/x",
+      headers: json,
+      body: { items: ["a", "b"], extra: { anidado: true } },
+    },
+    "express: parámetros con guiones (from-to)": { method: "GET", path: "/echo-range/2020-01-2021-02" },
+    "express: parámetros con puntos (name.ext)": { method: "GET", path: "/echo-file/informe.final.pdf" },
+    "express: parámetro codificado": { method: "POST", path: "/echo/a%2Fb%20c", headers: json, body: {} },
   };
 
   const results = {};
