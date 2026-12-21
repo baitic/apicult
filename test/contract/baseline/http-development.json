@@ -769,6 +769,45 @@
     },
     "status": 200
   },
+  "rest: descarga con nombre con espacios y eñe": {
+    "body": "contenido de normal/datos.txt",
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-disposition": "attachment; filename=\"Informe del año 2026.txt\"",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "status": 200
+  },
+  "rest: descarga de un fichero oculto": {
+    "body": "<texto de más de 300 caracteres>",
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-type": "text/html; charset=utf-8"
+    },
+    "status": 404
+  },
+  "rest: descarga desde una carpeta con punto": {
+    "body": "contenido de .carpeta/informe.txt",
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-disposition": "attachment; filename=\"descarga.txt\"",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "status": 200
+  },
+  "rest: descarga desde una carpeta normal": {
+    "body": "contenido de normal/informe.txt",
+    "headers": {
+      "access-control-allow-credentials": "true",
+      "access-control-allow-origin": "*",
+      "content-disposition": "attachment; filename=\"descarga.txt\"",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "status": 200
+  },
   "rest: ruta inexistente": {
     "body": "Not Found",
     "headers": {

@@ -1,4 +1,8 @@
 {
   "arranca": true,
+  "motorEnCache": {
+    "body": "motor en caché",
+    "status": 200
+  },
   "rutaFueraDeLaCache": 502
 }

@@ -44,11 +44,11 @@ En el `package.json` de la aplicación:
 
 ```jsonc
 "dependencies": {
-  "apicult": "git+https://github.com/baitic/apicult.git#v1.0.1"
+  "apicult": "git+https://github.com/baitic/apicult.git#v1.0.2"
 }
 ```
 
-Con SSH: `"git+ssh://git@github.com/baitic/apicult.git#v1.0.1"`. Después:
+Con SSH: `"git+ssh://git@github.com/baitic/apicult.git#v1.0.2"`. Después:
 
 ```bash
 yarn install
@@ -341,6 +341,18 @@ Si un cambio de comportamiento es intencionado, regenera la referencia con `node
 Para publicar una versión: sube `version` en `package.json`, haz commit, crea el tag `vX.Y.Z` y súbelo (`git push origin <rama> vX.Y.Z`).
 
 ## Versiones
+
+### 1.0.2
+
+Corrige dos diferencias con Express 4 que se colaron en la 1.0.0:
+
+- El espejo local de motores de Prisma respondía 404 a los motores ya descargados (su caché está en `node_modules/.apicult`), así que `prisma generate` fallaba al arrancar. Express 5 rechaza por defecto cualquier ruta con una carpeta que empiece por punto.
+- Las descargas REST (`fileDownloadHttpResponse`) vuelven a comportarse como en Express 4:
+  - Se sirven aunque alguna carpeta de la ruta empiece por punto. Solo se rechaza (404) un fichero cuyo nombre empieza por punto.
+  - La cabecera `Content-Disposition` vuelve a ser idéntica: el nombre siempre va entre comillas y los nombres con caracteres como la ñ se envían tal cual (`filename="Informe del año 2026.txt"`).
+- Única diferencia que queda con Express 4: `Content-Type` indica `charset=utf-8` en minúsculas (antes `UTF-8`), algo indiferente para navegadores y clientes HTTP.
+
+Las pruebas de contrato incluyen ahora descargas reales del espejo y de endpoints REST, con la referencia grabada con la 0.29.5 (Express 4).
 
 ### 1.0.1
 

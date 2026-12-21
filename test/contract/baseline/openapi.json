@@ -299,6 +299,182 @@
   },
   "openapi": "3.0.3",
   "paths": {
+    "/descarga/carpeta-con-punto": {
+      "get": {
+        "description": "REST GET DownloadDotFolder controller",
+        "operationId": "DownloadDotFolder",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "required": true,
+                "schema": {
+                  "properties": {},
+                  "type": "object"
+                }
+              }
+            },
+            "description": 200
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Server Error"
+          }
+        },
+        "security": [
+          {
+            "policies": true
+          }
+        ],
+        "summary": "REST GET DownloadDotFolder controller",
+        "tags": [
+          "Custom endpoints"
+        ]
+      }
+    },
+    "/descarga/con-nombre": {
+      "get": {
+        "description": "REST GET DownloadNamed controller",
+        "operationId": "DownloadNamed",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "required": true,
+                "schema": {
+                  "properties": {},
+                  "type": "object"
+                }
+              }
+            },
+            "description": 200
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Server Error"
+          }
+        },
+        "security": [
+          {
+            "policies": true
+          }
+        ],
+        "summary": "REST GET DownloadNamed controller",
+        "tags": [
+          "Custom endpoints"
+        ]
+      }
+    },
+    "/descarga/fichero-oculto": {
+      "get": {
+        "description": "REST GET DownloadDotFile controller",
+        "operationId": "DownloadDotFile",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "required": true,
+                "schema": {
+                  "properties": {},
+                  "type": "object"
+                }
+              }
+            },
+            "description": 200
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Server Error"
+          }
+        },
+        "security": [
+          {
+            "policies": true
+          }
+        ],
+        "summary": "REST GET DownloadDotFile controller",
+        "tags": [
+          "Custom endpoints"
+        ]
+      }
+    },
+    "/descarga/normal": {
+      "get": {
+        "description": "REST GET DownloadNormal controller",
+        "operationId": "DownloadNormal",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "required": true,
+                "schema": {
+                  "properties": {},
+                  "type": "object"
+                }
+              }
+            },
+            "description": 200
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Server Error"
+          }
+        },
+        "security": [
+          {
+            "policies": true
+          }
+        ],
+        "summary": "REST GET DownloadNormal controller",
+        "tags": [
+          "Custom endpoints"
+        ]
+      }
+    },
     "/download/example/file": {
       "get": {
         "description": "Prueba de descarga de fichero",

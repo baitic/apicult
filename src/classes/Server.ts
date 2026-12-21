@@ -21,7 +21,7 @@ import {
   template,
 } from "lodash";
 import { makeSchema, nullabilityGuardPlugin } from "nexus";
-import { resolve } from "path";
+import { basename, resolve } from "path";
 import qs from "qs";
 import swaggerUi from "swagger-ui-express";
 
@@ -29,6 +29,7 @@ import apolloLogPlugin from "@/lib/apollo/apolloLogPlugin";
 import downloadPrismaMirrorFile from "@/lib/prisma/downloadPrismaMirrorFile";
 import { stringify } from "@/lib/utils/object";
 import { enhanceContext, enhanceReq } from "@/lib/utils/reqUtils";
+import { sendFileOptions } from "@/lib/utils/sendFileOptions";
 import { ApolloServer } from "@apollo/server";
 // Apollo Server 5 no longer ships the Express integration.
 // 1.x of the Express 5 integration supports Apollo Server 4 and 5
@@ -439,7 +440,9 @@ export class Server {
           return notFoundHttpResponse().send(res);
         }
 
-        return res.sendFile(resolve(this.apicult.publicDir, "index.html"));
+        const indexFile = resolve(this.apicult.publicDir, "index.html");
+
+        return res.sendFile(indexFile, sendFileOptions(indexFile));
       });
 
       // Generate HTML
@@ -539,7 +542,10 @@ export class Server {
       try {
         const file = await downloadPrismaMirrorFile(apicult, safeSubPath);
 
-        return res.download(file);
+        // The cache lives in `node_modules/.apicult`: Express 5 refuses paths
+        // with dot folders unless told otherwise. The path is already checked
+        // to be inside the cache
+        return res.download(file, basename(file), { dotfiles: "allow" });
       } catch (e: any) {
         // Answer the Prisma CLI with an error instead of crashing Apicult
         log.error(

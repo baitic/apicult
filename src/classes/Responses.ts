@@ -1,4 +1,8 @@
+import contentDisposition from "content-disposition";
 import { Response } from "express";
+import { resolve } from "path";
+
+import { sendFileOptions } from "@/lib/utils/sendFileOptions";
 
 import { ApicultError } from "./ApicultError";
 
@@ -64,7 +68,18 @@ export class RestResponse {
   send(res: Response) {
     if (this.download) {
       res.status(this.status);
-      return res.download(this.download, this.downloadFilename);
+      const file = resolve(this.download);
+
+      // Same as Express 4 `res.download`, which frontends may rely on: the
+      // Content-Disposition header always quotes the file name and keeps
+      // Latin-1 names (such as "año") as they are, and only a file whose own
+      // name starts with a dot is refused
+      return res.sendFile(file, {
+        ...sendFileOptions(file),
+        headers: {
+          "Content-Disposition": contentDisposition(this.downloadFilename || file),
+        },
+      });
     }
 
     res.status(this.status);

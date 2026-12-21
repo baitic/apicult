@@ -3,6 +3,38 @@
     "methods": [
       "get"
     ],
+    "name": "DownloadDotFolder",
+    "policies": true,
+    "url": "/descarga/carpeta-con-punto"
+  },
+  {
+    "methods": [
+      "get"
+    ],
+    "name": "DownloadNamed",
+    "policies": true,
+    "url": "/descarga/con-nombre"
+  },
+  {
+    "methods": [
+      "get"
+    ],
+    "name": "DownloadDotFile",
+    "policies": true,
+    "url": "/descarga/fichero-oculto"
+  },
+  {
+    "methods": [
+      "get"
+    ],
+    "name": "DownloadNormal",
+    "policies": true,
+    "url": "/descarga/normal"
+  },
+  {
+    "methods": [
+      "get"
+    ],
     "name": "downloadFileDemo",
     "policies": [
       "isAuthenticated"

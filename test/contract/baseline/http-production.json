@@ -644,6 +644,37 @@
     },
     "status": 200
   },
+  "rest: descarga con nombre con espacios y eñe": {
+    "body": "contenido de normal/datos.txt",
+    "headers": {
+      "content-disposition": "attachment; filename=\"Informe del año 2026.txt\"",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "status": 200
+  },
+  "rest: descarga de un fichero oculto": {
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Not Found</pre>\n</body>\n</html>",
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "status": 404
+  },
+  "rest: descarga desde una carpeta con punto": {
+    "body": "contenido de .carpeta/informe.txt",
+    "headers": {
+      "content-disposition": "attachment; filename=\"descarga.txt\"",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "status": 200
+  },
+  "rest: descarga desde una carpeta normal": {
+    "body": "contenido de normal/informe.txt",
+    "headers": {
+      "content-disposition": "attachment; filename=\"descarga.txt\"",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "status": 200
+  },
   "rest: ruta inexistente": {
     "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /no-existe</pre>\n</body>\n</html>",
     "headers": {

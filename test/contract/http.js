@@ -230,6 +230,10 @@ async function runHttpChecks({ apicult, apicultModule, paths }) {
       headers: { authorization: `Bearer ${token}` },
     },
     "rest: ruta inexistente": { method: "GET", path: "/no-existe" },
+    "rest: descarga desde una carpeta normal": { method: "GET", path: "/descarga/normal" },
+    "rest: descarga desde una carpeta con punto": { method: "GET", path: "/descarga/carpeta-con-punto" },
+    "rest: descarga de un fichero oculto": { method: "GET", path: "/descarga/fichero-oculto" },
+    "rest: descarga con nombre con espacios y eñe": { method: "GET", path: "/descarga/con-nombre" },
 
     // Parseo de Express (qs, body-parser, path-to-regexp)
     "express: query con 25 claves repetidas": {

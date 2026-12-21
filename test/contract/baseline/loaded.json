@@ -20,6 +20,10 @@
     "isAuthenticated"
   ],
   "restEndpoints": [
+    "DownloadDotFile",
+    "DownloadDotFolder",
+    "DownloadNamed",
+    "DownloadNormal",
     "Echo",
     "EchoFile",
     "EchoRange",

@@ -215,15 +215,28 @@ async function child(workDir, outDir, mode = "contract") {
   try {
     await apicult.startPrismaMirrorServer();
     const { port } = apicult.server.prismaMirrorServer.address();
-    const status = await new Promise((resolve, reject) => {
-      require("http")
-        .get({ host: "127.0.0.1", port, path: "/../../fuera-de-la-cache" }, (res) => {
-          res.resume();
-          resolve(res.statusCode);
-        })
-        .on("error", reject);
-    });
-    mirror = { arranca: true, rutaFueraDeLaCache: status };
+    const get = (path) =>
+      new Promise((resolve, reject) => {
+        require("http")
+          .get({ host: "127.0.0.1", port, path }, (res) => {
+            let body = "";
+            res.on("data", (chunk) => (body += chunk));
+            res.on("end", () => resolve({ status: res.statusCode, body }));
+          })
+          .on("error", reject);
+      });
+
+    // Motor ya descargado: la caché está dentro de `node_modules/.apicult`,
+    // una carpeta con punto, y el espejo tiene que servirlo igualmente
+    const cachedEngine = path.resolve(apicult.cacheDir, "prisma-engines", "prueba", "motor.txt");
+    fs.mkdirSync(path.dirname(cachedEngine), { recursive: true });
+    fs.writeFileSync(cachedEngine, "motor en caché");
+
+    mirror = {
+      arranca: true,
+      rutaFueraDeLaCache: (await get("/../../fuera-de-la-cache")).status,
+      motorEnCache: await get("/prueba/motor.txt"),
+    };
   } catch (e) {
     mirror = { arranca: false, error: String((e && e.message) || e).split("\n")[0] };
   } finally {
