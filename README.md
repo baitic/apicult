@@ -11,7 +11,7 @@ Framework para desarrollar APIs GraphQL y REST en Node.js con TypeScript. Define
 
 Además incluye autenticación por JWT, subida de ficheros, seeds, tareas programadas (cron) y logs.
 
-> **Sobre esta rama (0.29.x).** Parte de Apicult 0.29 y es la que se mantiene para migrar a Node 24 sin cambiar la forma de usar el framework. No es la misma línea que las versiones 0.30 a 0.34 publicadas en npm, que introducen cambios incompatibles. Se instala desde este repositorio por tag (ver [Instalación](#instalación)).
+> **Sobre esta versión (1.x).** Apicult 1.0 parte de Apicult 0.29 y la actualiza a Node 24, Apollo Server 5 y Express 5 sin cambiar la forma de usar el framework: una aplicación hecha para la 0.29 funciona sin cambios. No es la misma línea que las versiones 0.30 a 0.34 publicadas en npm, que introducen cambios incompatibles. Se instala desde este repositorio por tag (ver [Instalación](#instalación)).
 
 ## Índice
 
@@ -33,7 +33,7 @@ Además incluye autenticación por JWT, subida de ficheros, seeds, tareas progra
 
 | | Versión |
 | --- | --- |
-| Node.js | **20 o superior** desde la 0.29.4 (recomendado: 24 LTS). La 0.29.3 funciona también con Node 16 |
+| Node.js | **20 o superior** (recomendado: 24 LTS). La 0.29.3 es la última que funciona con Node 16 |
 | Base de datos | PostgreSQL |
 | Gestor de paquetes | Yarn 1 (`npm install -g yarn@1`) |
 | Git | Necesario para instalar Apicult desde este repositorio |
@@ -44,11 +44,11 @@ En el `package.json` de la aplicación:
 
 ```jsonc
 "dependencies": {
-  "apicult": "git+https://github.com/segarcialo/apicult.git#v0.29.4"
+  "apicult": "git+https://github.com/baitic/apicult.git#v1.0.0"
 }
 ```
 
-Con SSH: `"git+ssh://git@github.com/segarcialo/apicult.git#v0.29.4"`. Después:
+Con SSH: `"git+ssh://git@github.com/baitic/apicult.git#v1.0.0"`. Después:
 
 ```bash
 yarn install
@@ -341,6 +341,18 @@ Si un cambio de comportamiento es intencionado, regenera la referencia con `node
 Para publicar una versión: sube `version` en `package.json`, haz commit, crea el tag `vX.Y.Z` y súbelo (`git push origin <rama> vX.Y.Z`).
 
 ## Versiones
+
+### 1.0.0
+
+Primera versión estable. Incluye todo lo de la 0.29.2 a la 0.29.5 y, además:
+
+- Express 5 (5.3.0) con `@as-integrations/express5` para Apollo Server 5.
+- Mismo comportamiento que con Express 4 para las aplicaciones:
+  - La query se interpreta igual que en Express 4.22 (`a[]=`, `a[0]=` y `a[b]=`, arrays de hasta 1000 elementos).
+  - `req.body` vale `{}` cuando no hay cuerpo.
+- Las URLs de los `*.rest.ts` no pueden contener `*`, `?`, `+`, `(`, `)`, `[`, `]` ni `!`, ni llaves que no sean `{param}`: Express 5 las rechaza al arrancar.
+- Si un endpoint REST lanza un error fuera de su resolver, ahora responde 500 (antes la petición se quedaba sin respuesta).
+- `res.download` y `res.sendFile` ignoran las rutas con segmentos que empiezan por punto (`.carpeta/fichero`).
 
 ### 0.29.5
 
